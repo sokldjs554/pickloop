@@ -477,6 +477,33 @@ check('scene chapters seek after metadata arrives, including under reduced motio
   onVisibility([{isIntersecting:false,intersectionRatio:0}]);
   assert.equal(film.paused,true);
 });
+async function exerciseUnseekableChapter() {
+  const film = new Node('video'), source = new Node('source'), chapter = new Node('a');
+  source.src = 'media/picking-recovery.mp4';
+  film.querySelector = () => source;
+  film.readyState = 4;
+  film.currentSrc = source.src;
+  film.seekable = {length: 1, start: () => 0, end: () => 0};
+  film.play = async () => {};
+  film.focus = () => {};
+  chapter.dataset.elapsed = '14';
+  vm.runInNewContext(readFileSync(resolve(root,'web/work-scene.js'),'utf8'), {
+    window: {matchMedia: () => ({matches:true}), addEventListener() {}},
+    document: {getElementById: () => ({querySelector: () => film, querySelectorAll: () => [chapter]})},
+    URL: {createObjectURL: () => 'blob:seekable'},
+    fetch: async () => ({ok: true, blob: async () => ({})})
+  });
+  chapter.trigger('click');
+  await settle();
+  film.currentSrc = film.src;
+  film.trigger('loadedmetadata');
+  return film;
+}
+const recoveredChapter = await exerciseUnseekableChapter();
+check('a complete MP4 with a zero seek range opens the selected chapter from a Blob', () => {
+  assert.equal(recoveredChapter.currentSrc, 'blob:seekable');
+  assert.equal(recoveredChapter.currentTime, 14);
+});
 async function exerciseUnavailableVideo(responseOk, reduced) {
   const film=new Node('video'), source=new Node('source'), fallback=new Node('a'), img=new Node('img');
   source.src='media/picking-recovery.mp4'; img.dataset.animation='media/picking-transport.gif'; img.src='poster.jpg';
