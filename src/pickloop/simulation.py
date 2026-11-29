@@ -57,6 +57,54 @@ class BinFixture:
         return ''.join(pieces) + '</body>'
 
 
+def turned_mesh(name, profile, sides):
+    """Make a closed surface of revolution from bottom-to-top (radius, z) pairs."""
+    angles = np.arange(sides) * (2 * np.pi / sides)
+    vertices = [(r * np.cos(a), r * np.sin(a), z) for r, z in profile for a in angles]
+    faces = []
+    for ring in range(len(profile) - 1):
+        for i in range(sides):
+            a = ring * sides + i
+            b = ring * sides + (i + 1) % sides
+            faces.extend(((a, b, b + sides), (a, b + sides, a + sides)))
+    top = (len(profile) - 1) * sides
+    for i in range(1, sides - 1):
+        faces.extend(((0, i + 1, i), (top, top + i, top + i + 1)))
+    points = ' '.join(f'{v:.7f}' for point in vertices for v in point)
+    triangles = ' '.join(str(i) for face in faces for i in face)
+    return f'<mesh name="{name}" vertex="{points}" face="{triangles}"/>'
+
+
+# Dimensions are local to the wrist. The rubber lip terminates at the existing TCP.
+GRIPPER_ASSETS = (
+    turned_mesh('manifold', [(.019, -.017), (.026, -.0135), (.026, -.001),
+                             (.022, .002)], 8)
+    + turned_mesh('bellows', [(.017, -.040), (.0178, -.0386), (.011, -.0333),
+                              (.0156, -.0317), (.0158, -.0302), (.010, -.0268),
+                              (.0136, -.0254), (.0136, -.0242), (.0095, -.0202),
+                              (.0095, -.018)], 40)
+    + '''<material name="tool_graphite" rgba=".15 .19 .22 1" specular=".48" shininess=".57"/>
+        <material name="tool_nickel" rgba=".71 .78 .80 1" specular=".76" shininess=".68"/>
+        <material name="tool_band" rgba=".025 .60 .50 1" specular=".38" shininess=".46"/>
+        <material name="tool_rubber" rgba=".115 .13 .14 1" specular=".23" shininess=".22"/>'''
+)
+
+GRIPPER_SKIN = '''
+      <geom class="tool_skin" name="mount_collar" type="cylinder" pos="0 0 .005" size=".017 .004" material="tool_nickel"/>
+      <geom class="tool_skin" name="vacuum_manifold" type="mesh" mesh="manifold" material="tool_graphite"/>
+      <geom class="tool_skin" name="manifold_band" type="cylinder" pos="0 0 -.0167" size=".0198 .00145" material="tool_band"/>
+      <geom class="tool_skin" name="cup_ferrule" type="cylinder" pos="0 0 -.0197" size=".013 .002" material="tool_nickel"/>
+      <geom class="tool_skin" name="rubber_bellows" type="mesh" mesh="bellows" material="tool_rubber"/>
+      <geom class="tool_skin" name="air_fitting" type="cylinder" fromto=".020 0 -.007 .031 0 -.007" size=".0055" material="tool_nickel"/>
+      <geom class="tool_skin" name="push_ring" type="cylinder" fromto=".0305 0 -.007 .033 0 -.007" size=".0052" material="tool_band"/>
+      <geom class="tool_skin" name="air_elbow" type="capsule" fromto=".033 0 -.007 .036 0 -.004" size=".0032" material="tool_graphite"/>
+      <geom class="tool_skin" name="vacuum_line" type="capsule" fromto=".036 0 -.004 .036 0 .014" size=".0028" material="tool_rubber"/>
+      <geom class="tool_skin" name="vacuum_return" type="capsule" fromto=".036 0 .014 .031 0 .020" size=".0028" material="tool_rubber"/>
+      <geom class="tool_skin" name="vacuum_inlet" type="capsule" fromto=".031 0 .020 .010 0 .020" size=".0028" material="tool_rubber"/>
+      <geom class="tool_skin" name="feed_collar" type="cylinder" pos="0 0 .020" size=".012 .0036" material="tool_nickel"/>
+'''
+
+
 def scene_xml(seed,condition=None,bin_layout=None,parcel_textures=None):
     rng=np.random.default_rng(seed)
     positions=[(.34+rng.uniform(-.024,.024),-.19+rng.uniform(-.025,.025)),(.49+rng.uniform(-.012,.012),-.16+rng.uniform(-.015,.015)),(.20+rng.uniform(-.015,.015),-.12+rng.uniform(-.012,.012))]
@@ -95,8 +143,8 @@ def scene_xml(seed,condition=None,bin_layout=None,parcel_textures=None):
  <option timestep=".005" gravity="0 0 -9.81" integrator="implicitfast" iterations="60"/>
  <size nconmax="200" njmax="1000"/>
  <visual><global offwidth="800" offheight="600"/><quality shadowsize="2048"/><headlight ambient=".4 .4 .4" diffuse=".55 .55 .55"/></visual>
- <default><joint damping="3" armature=".01"/><geom solref=".012 1" solimp=".95 .99 .001" friction=".8 .01 .001"/></default>
- <asset>{''.join(textures)}{''.join(materials)}<material name="metal" rgba=".68 .73 .77 1" specular=".4"/><material name="teal" rgba=".05 .65 .60 1"/></asset>
+ <default><joint damping="3" armature=".01"/><geom solref=".012 1" solimp=".95 .99 .001" friction=".8 .01 .001"/><default class="tool_skin"><geom group="3" contype="0" conaffinity="0" mass="0"/></default></default>
+ <asset>{GRIPPER_ASSETS}{''.join(textures)}{''.join(materials)}<material name="metal" rgba=".68 .73 .77 1" specular=".4"/><material name="teal" rgba=".05 .65 .60 1"/></asset>
  <worldbody>
   <light pos=".2 -.4 1.8" dir="0 .2 -1" diffuse=".75 .75 .75" castshadow="true"/>
   <geom name="floor" type="plane" size="2 2 .02" rgba=".10 .14 .18 1"/>
@@ -114,8 +162,9 @@ def scene_xml(seed,condition=None,bin_layout=None,parcel_textures=None):
     <body name="slide" pos=".28 0 0" gravcomp="1"><joint name="vertical" type="slide" axis="0 0 1" range="-.39 -.02" damping="8"/>
      <geom name="shaft" type="cylinder" pos="0 0 .099" size=".009 .109" mass=".1" material="metal"/>
      <body name="tool" gravcomp="1"><joint name="wrist" type="hinge" axis="0 0 1" range="-3.14 3.14" damping=".1"/>
-      <geom name="cup" type="cylinder" pos="0 0 -.022" size=".012 .018" mass=".035" rgba=".07 .08 .1 1"/>
-      <site name="tcp" pos="0 0 -.04" size=".004" rgba="1 .8 .1 1"/>
+      <geom name="cup" group="1" type="cylinder" pos="0 0 -.022" size=".012 .018" mass=".035" rgba=".07 .08 .1 1"/>
+      {GRIPPER_SKIN}
+      <site name="tcp" group="1" pos="0 0 -.04" size=".004" rgba="1 .8 .1 1"/>
      </body>
     </body>
     <body name="lift_stage" pos=".28 0 0" gravcomp="1">
@@ -160,6 +209,11 @@ class Cell:
         self.on_step=None; self.output_source=None; self.cancel=None; self.closed=False; self._command_velocity=np.zeros(4); self._stopping=False; self._active_contacts=set()
         self.renderer=mujoco.Renderer(self.model,height=480,width=480)
         self.scene_renderer=mujoco.Renderer(self.model,height=480,width=640)
+        # RGB-D keeps the calibrated proxy. The scene camera shows the machined assembly.
+        self.scene_options = mujoco.MjvOption()
+        self.scene_options.geomgroup[1] = 0
+        self.scene_options.geomgroup[3] = 1
+        self.scene_options.sitegroup[1] = 0
         self.K=camera_matrix(480,480,45)
         self.step_for(.5)
         rgb,_=self._render_sensor()
@@ -257,7 +311,16 @@ class Cell:
                            'virtual-zoom-command-v1')
 
     def render_scene(self):
-        self.scene_renderer.update_scene(self.data,camera='scene')
+        self.scene_renderer.update_scene(self.data,camera='scene',scene_option=self.scene_options)
+        return self.scene_renderer.render().copy()
+
+    def render_tool_detail(self):
+        camera = mujoco.MjvCamera()
+        camera.lookat[:] = self.tcp + [0, 0, .004]
+        camera.distance = .245
+        camera.azimuth = 126
+        camera.elevation = -16
+        self.scene_renderer.update_scene(self.data, camera=camera, scene_option=self.scene_options)
         return self.scene_renderer.render().copy()
 
     def command_suction(self,on):

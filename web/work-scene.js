@@ -70,6 +70,15 @@ if ('IntersectionObserver' in window) {
 let pendingSeek;
 function seekToMoment() {
   if (pendingSeek === undefined || film.readyState < 1) return;
+  // A server can return the full MP4 yet advertise a zero-length seek range.
+  // Preserve the selected chapter until metadata for the local Blob arrives.
+  const ranges = film.seekable;
+  if (ranges && !film.currentSrc.startsWith('blob:') &&
+      !Array.from({length: ranges.length}, (_, i) =>
+        ranges.start(i) <= pendingSeek && pendingSeek <= ranges.end(i)).some(Boolean)) {
+    recoverVideo();
+    return;
+  }
   film.currentTime = pendingSeek;
   pendingSeek = undefined;
   playFilm();

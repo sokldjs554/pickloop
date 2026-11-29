@@ -1,6 +1,6 @@
 # 채용 요구사항 대응표
 
-2026년 11월 26일에 [원티드 395998](https://www.wanted.co.kr/wd/395998)의 공개 페이지와 페이지 데이터에서 활성 상태 및 우대사항 4개를 재확인했다. 원문의 주요업무 5개 묶음을 14개, 자격요건 3개 묶음을 4개로 나눴다. 우대 4개와 [회사 소개의 공통 조건](https://www.wanted.co.kr/company/54714) 3개까지 아래에서 총 25개 행으로 대조했다. [출처와 항목 정의](research/company-and-role.md) · [기존 프로젝트 감사](research/existing-projects.md)
+2026년 11월 29일에 [원티드 395998](https://www.wanted.co.kr/wd/395998)의 공개 페이지와 페이지 데이터에서 활성 상태 및 우대사항 4개를 재확인했다. 원문의 주요업무 5개 묶음을 14개, 자격요건 3개 묶음을 4개로 나눴다. 우대 4개와 [회사 소개의 공통 조건](https://www.wanted.co.kr/company/54714) 3개까지 아래에서 총 25개 행으로 대조했다. [출처와 항목 정의](research/company-and-role.md) · [기존 프로젝트 감사](research/existing-projects.md)
 
 지원에서 보여줄 핵심은 시뮬레이션 피킹·복구, 실제 사진 평가, ROS 2 DDS 및 소프트웨어 PLC 통신이다. 실물 로봇 모델 배포, 실물 센서·그리퍼·도킹·충전과 PLC 시운전은 별도 경험이 필요하다. 사용자의 직접 실습 근거는 PADS와 개발 seed 200의 복구 규칙이고, 이번 KiCad 자료와 지도·경로 시험은 Codex가 만들고 검증했다.
 
@@ -21,10 +21,19 @@
 
 `rokey10_b1_1st_project`는 치수가 겹치는 분류 후보를 구별할 때 그리퍼로 측정한 물성을 활용한다. PickLoop에서 겹치는 단서는 포장의 맛 표기다. 용량 판독과 주문 코드 일치 여부를 각각 기록해 어디까지 식별했는지 확인할 수 있다. [비교 소스 · 치수와 물성 판정](https://github.com/CHOI-510/rokey10_b1_1st_project/blob/de67e45717b2768c0691141a959afbde0c5c5400/box_judge/box_judge/judge_algorithm.py)
 
+### 국내 팀의 작업 흐름과 비교
+
+| 프로젝트 | 공개한 구현과 검증 | PickLoop와 비교할 지점 |
+|---|---|---|
+| [COUPING](https://github.com/kernel-robot-9th/kernel-robot-repo-1/blob/main/README.md) | Pinky Pro의 Nav2·마커 도킹, RealSense와 두산 E0509의 상품 피킹, 두 OMX 팔의 포장을 연결했다. 팀은 두 상품 주문을 4회 연속 완주했다고 보고했다. | 실물 도킹부터 포장까지의 연속 수행은 PickLoop의 공백이다. PickLoop는 같은 시뮬레이션 조건에서 재시도·재관측·재계획 결과를 재현할 수 있다. |
+| [SUDO](https://github.com/ChehyunH/SUDO_unmanned-store/blob/semi-final/README.md) | 두산 E0509와 RealSense로 주문품을 찾고 초음파로 하강 거리를 조절하며 토크와 영상으로 파지를 확인했다. 팀은 조명·배치에 따른 편차와 락커 부분 연동을 기록했다. | PickLoop는 흡착 압력·재시도·밸브 종료 상태를 시점별로 확인할 수 있다. 실물 접촉과 하중으로 파지를 검증하는 단계가 남는다. |
+
+별도 비교 사례인 [EveningStudy](https://github.com/EveningStudy/pick-place-robot/blob/main/docs/validation-2026-10-13/README.md)는 Gazebo·MoveIt 2에서 빨간 큐브 배치 후 카메라 3프레임을 확인했다. 한 작업대의 20회 중 18회 완주를 보고했고 부착과 해제 위치를 시뮬레이터가 보조한다. 이 과제와 PickLoop의 실패 주입 실험은 작업·판정 기준이 다르다.
+
 | 공고 요구사항 | 기존 근거 | 새 프로젝트 구현 | 검증 방법·원본 | 남은 한계 |
 |---|---|---|---|---|
 | D01 상품·박스 검출/분할 | ReachBench HSV 성분 분할. [감사 §1](research/existing-projects.md#1-reachbench--가장-가까운-출발점과-중복-범위) | RGB-D 상품 후보 분할과 파란 배치 상자의 테두리·바닥 깊이 추정. [검출 코드](../src/pickloop/bin_perception.py) | [상자 위치·회전·크기 32조건, 배치 8건, 보류 4건](../runs/bin-perception/metrics.json) · [영상과 재현 절차](bin-perception.md) | 고정 카메라와 파란 직사각형 상자의 시뮬레이션. 실물 골판지·혼잡 적층·범용 검출 모델 미검증 |
-| D02 임베딩 품목 판별 | PCB 검사 CNN, NPULoop 변환 비교. [기존 감사](research/existing-projects.md) | 실물 매장 사진에 DINOv2 임베딩·등록 사진 유사도로 81개 세부 품목 식별. 합성 셀 CNN과 기존 주스 2종 인쇄 면 검증도 제공 | [81품목·외부 미등록 평가와 재현](grocery-catalogue.md) · [사진별 판정](experiments/grocery-catalogue/predictions.csv) · [두 주스 비교](carton-recognition.md) · [새 외부 사진의 정확한 품목 판정과 미등록 오수락](new-photo-recognition.md) · [이전 혼합주스 오류 분석](juice-gate.md) | 유사 포장과 대표 사진이 약점. 최신 브라우저 재시험에서 사과 옆면 1/2, 오렌지 옆면 8/8, 혼합주스 옆면 5/5. 새 매장의 전체 옆면 평가 사진은 사과 0건, 혼합주스 0건. 실물 집품 영상 미평가. [옆면 재시험과 사진별 결과](experiments/side-print-evidence/) |
+| D02 임베딩 품목 판별 | PCB 검사 CNN, NPULoop 변환 비교. [기존 감사](research/existing-projects.md) | 실물 매장 사진에 DINOv2 임베딩·등록 사진 유사도로 81개 세부 품목 식별. 합성 셀 CNN과 기존 주스 2종 인쇄 면 검증도 제공 | [81품목·외부 미등록 평가와 재현](grocery-catalogue.md) · [사진별 판정](experiments/grocery-catalogue/predictions.csv) · [두 주스 비교](carton-recognition.md) · [새 외부 사진의 정확한 품목 판정과 미등록 오수락](new-photo-recognition.md) · [이전 혼합주스 오류 분석](juice-gate.md) | 유사 포장과 대표 사진이 약점. 최신 브라우저 재시험에서 사과 옆면 1/2, 오렌지 옆면 8/8, 혼합주스 옆면 5/5. 새 매장의 전체 옆면 평가 사진은 사과 0건, 혼합주스 0건. 미등록 상품의 다른 구도 개발 사진 9장 중 4장에서 미등록 근거를 확인했고 5장은 보류했다. 추가 사진 3장 중 1장은 기존 경로로 구별했다. [구도별 기록](experiments/side-unknown-challenge/alternate-views/) · 실물 집품 영상 미평가. [옆면 재시험과 사진별 결과](experiments/side-print-evidence/) |
 | D03 RGB-D 포인트클라우드 | ReachBench depth, DriveSplat 역투영 | 깊이 역투영과 상자 입구의 중심·높이·회전 추정. [역투영](../src/pickloop/geometry.py) · [상자 관측](../src/pickloop/bin_perception.py) | [깊이 잡음과 결측을 주입한 32개 장면](bin-perception.md) · [RGB·깊이·보정 원본](../runs/bin-perception/example/) | 실제 RGB-D 센서 반사·동기화·내부 보정 미검증 |
 | D04 협동로봇 팔 피킹·배치 | ReachBench는 이미 Panda 접촉 집기·운반·배치를 구현; 이번에 처음 추가한 기능으로 소개하지 않음 | 4축 SCARA와 흡착을 시뮬레이션하고 관측한 배치 목표를 제어기에 전달. [제어기](../src/pickloop/engine.py) | [8건의 검출 기반 배치, 영상 및 독립 물리 판정](bin-perception.md) · [두 상품 주문부터 배치까지](order-pick.md) · [작업 원본](../runs/bin-perception/) | 고정 셀의 시뮬레이션. 실물 협동로봇 드라이버·하중·정밀도·안전 미검증 |
 | D05 핸드아이 보정 | ReachBench는 simulator camera pose를 제공하며 보정 추정 증거 없음 | 고정 카메라 PnP 및 이동 손목 카메라 AX=XB 보정. 한 회전축만 주어진 자세를 기각. [코드](../src/pickloop/hand_eye.py) | [공개 USDA 로봇·카메라 88쌍과 좌표계](hand-eye.md) · [66쌍으로 추정 후 22쌍에서 재투영 RMS 5.156 px](../runs/hand-eye/usda-report.json) | 공개 실측 자료의 오프라인 추정. 자체 셀의 장착 오차·실물 피킹 정밀도 미측정 |
@@ -42,7 +51,7 @@
 | Q03 실행·빠른 학습 | 사용자 PCB 재배치·동료 피드백; SceneProof 직접 수정 범위 기록 | 경로 차단과 흡착 실패에 서로 다른 높이가 필요하다는 가설을 세우고 한 조건만 변경 | [실험 기록과 코드 차이](https://github.com/sokldjs554/pickloop/pull/1/files) · [기여 구분](contributions.md) | 본인 실행은 개발 seed 200 다섯 조건. 추가 45쌍의 일반화 점검은 Codex가 실행 |
 | Q04 AI 도구 활용 | 기존 README의 Codex/Claude 기여 구분 | 지원자의 가설·수정·실행과 AI 보조 구현·검증 범위 공개 | [기여 기록](contributions.md) · [독립 재현](experiments/retry-height/independent-validation.md) | AI가 새로 수행한 시험은 지원자 개인의 단독 구현·현장 경험과 별도 기록 |
 | P01 학습 모델 실물 배포 | 기존 검사/NPU repo에는 추정치·소프트웨어 경로와 실물 측정 차이가 있음 | CNN이 실제 simulator RGB crop 추론에 연결; 장치 어댑터·실물 시험 계획 | [`vision-model.md`](vision-model.md), [`hardware-acceptance.md`](hardware-acceptance.md) | **미충족: 실물 로봇 배포 경험 증명 없음.** simulation·TorchScript export를 실물 배포라고 부르지 않음 |
-| P02 ROS2·MuJoCo·Isaac Sim | ReachBench MuJoCo 독립 시험 근거 | 주 simulator MuJoCo; [`ros2/`](../ros2/): Jazzy custom action/HTTP bridge, actual frame topic publication | [`ros2-integration.md`](ros2-integration.md), `ros2/tests/test_core.py`; 실제 Docker/DDS 정상 action·cancel·동일 job 재전송·camera/joint/clock 수신 [`원본 요약`](../ros2/evidence/integration-summary.json) | [Jazzy DDS 운반 중 취소 5건](ros2-integration.md#물체를-운반할-때-dds로-취소). Isaac Sim 실행 0건(지원 RTX 장치 없음). ros2_control/MoveIt/Nav2 실물 통합 미검증. [실행 환경](hardware-acceptance.md) |
+| P02 ROS2·MuJoCo·Isaac Sim | ReachBench MuJoCo 독립 시험 근거 | 주 simulator MuJoCo; [`ros2/`](../ros2/): Jazzy custom action/HTTP bridge, actual frame topic publication | [`ros2-integration.md`](ros2-integration.md), `ros2/tests/test_core.py`; 실제 Docker/DDS 정상 action·cancel·동일 job 재전송·camera/joint/clock 수신 [`원본 요약`](../ros2/evidence/integration-summary.json) | [Jazzy DDS 운반 중 취소 5건](ros2-integration.md#물체를-운반할-때-dds로-취소). 사용자 T4 노트북에서 낙하 물리 180스텝 통과, 종료 중 segmentation fault. Isaac Sim 피킹은 미검증. ros2_control/MoveIt/Nav2 실물 통합 미검증. [실행 환경](hardware-acceptance.md) |
 | P03 하드웨어 설계 도구 | 사용자 PADS 회로·배치·배선 경험 | KiCad에서 압력 입력 회로와 2층 PCB 설계, ERC·DRC 위반 0건 | [본인 PADS 경험](pcb-experience.md) · [KiCad 실습 원본](../hardware/kicad-pressure-bench/) | KiCad는 Codex가 만든 실습 설계. 실제 장비 회로·보드 제작 및 개인 숙련 미확인 |
 | P04 PCB/KiCAD 숙련 | 사용자 도구는 PADS·ATmega128; 검증 success 종류 미확인 | KiCad에서 회로와 연결 규칙을 검사할 수 있는 압력 입력 설계 실습 | [원본·실습 절차](../hardware/kicad-pressure-bench/) | 사용자가 직접 사용한 도구는 PADS. KiCad 개인 숙련·실물 측정·양산 경험은 미확인 |
 | C01 오너십·소통 | PCB 문제를 부품 재배치와 숙련 동료 조언으로 개선한 사용자 진술 | 오류·결정·잔여 한계·기여 경계를 문서화 | 변경 사항 직접 설명/재현, [인터뷰 가이드](interview-guide.md) | AI 생성 문서만으로 팀 소통 경험을 증명하지 않음 |

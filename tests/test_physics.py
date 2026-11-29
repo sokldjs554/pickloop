@@ -74,3 +74,22 @@ def test_passive_sleeve_follows_during_descent_and_retraction():
         q, sleeve = np.asarray(samples).T
         assert q.max() - q.min() > .20
         np.testing.assert_allclose(sleeve, q / 2, atol=5e-4)
+
+
+def test_rendered_seal_lip_meets_tcp_without_changing_tool_dynamics():
+    with Cell(seed=2) as cell:
+        wrist = cell.model.body('tool')
+        np.testing.assert_allclose(wrist.mass, [.035])
+        np.testing.assert_allclose(wrist.inertia, [5.04e-6, 5.04e-6, 2.52e-6])
+        details = (cell.model.geom_bodyid == wrist.id) & (cell.model.geom_group == 3)
+        assert details.any()
+        assert not cell.model.geom_contype[details].any()
+        assert not cell.model.geom_conaffinity[details].any()
+
+        mesh = cell.model.mesh('bellows')
+        geom = cell.model.geom('rubber_bellows')
+        vertices = cell.model.mesh_vert[mesh.vertadr.item():][:mesh.vertnum.item()]
+        rotation = cell.data.geom_xmat[geom.id].reshape(3, 3)
+        world = vertices @ rotation.T + cell.data.geom_xpos[geom.id]
+        lip = world[np.isclose(world[:, 2], world[:, 2].min(), atol=1e-7)]
+        np.testing.assert_allclose(lip.mean(axis=0), cell.tcp, atol=1e-7)
