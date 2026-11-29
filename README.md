@@ -8,9 +8,9 @@ PyBrain AI AI Robot Engineer(S/W) 지원 검토용 프로젝트다. MuJoCo CPU �
 
 ## 로봇 피킹 작업 장면
 
-![흡착 재시도에서 빨간 상자를 들어 파란 통에 놓는 MuJoCo 기록](web/media/picking-transport.gif)
+![흡착 재시도에서 빨간 상자를 들어 파란 통에 놓는 기록 기반 3D 재구성](web/media/picking-transport.gif)
 
-첫 흡착 실패 뒤 다시 관측한 두 번째 시도다. 전체 영상에서 실패, 운반, 배치 확인 시점으로 이동할 수 있다. 실물 식료품 인식은 별도 매장 사진으로 평가했다. [전체 작업 영상과 원본 실행](https://pickloop-robot-ops.ykh13571.chatgpt.site/#work-scene) · [정답·오답·보류 사진](https://pickloop-robot-ops.ykh13571.chatgpt.site/evidence#photos)
+같은 MuJoCo 실행의 관절 자세와 작업물 이동을 바탕으로 그리퍼와 작업대를 Blender에서 렌더링했다. 첫 흡착 실패 뒤 다시 관측한 두 번째 시도다. 원본 RGB-D 관측과 압력은 작업 모니터에서 해당 시각에 확인할 수 있다. 전체 영상에서 실패, 운반, 배치 확인 시점으로 이동할 수 있다. 실물 식료품 인식은 별도 매장 사진으로 평가했다. [전체 작업 영상과 원본 실행](https://pickloop-robot-ops.ykh13571.chatgpt.site/#work-scene) · [정답·오답·보류 사진](https://pickloop-robot-ops.ykh13571.chatgpt.site/evidence#photos)
 
 ### 매장 사진에서 상품 이름 확인
 

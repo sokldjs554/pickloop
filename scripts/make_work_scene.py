@@ -100,7 +100,7 @@ def captions(moments, duration):
     return 'WEBVTT\n\n' + '\n\n'.join(blocks) + '\n'
 
 
-def update_film(markup, moments, run_id):
+def update_film(markup, moments, run_id, *, studio=False):
     anchors = []
     for key, label in CHAPTERS:
         # First encoded frame at or after the logged event.
@@ -112,8 +112,12 @@ def update_film(markup, moments, run_id):
     updated, replacements = re.subn(pattern, r'\g<1>\n' + '\n'.join(anchors) + '\n    </nav>', markup, flags=re.S)
     if replacements != 1:
         raise ValueError('expected one film chapter list per page')
-    assets = r'(media/picking-(?:recovery\.(?:mp4|jpg|ko\.vtt)|transport\.gif))(?:\?run=[a-zA-Z0-9_-]+)?'
-    return re.sub(assets, lambda match: f'{match[1]}?run={run_id}', updated)
+    assets = r'(media/picking-(?:recovery\.(?:mp4|jpg|ko\.vtt)|transport\.gif))(?:\?run=[a-zA-Z0-9_-]+(?:&amp;view=studio)?)?'
+    version = f'?run={run_id}' + ('&amp;view=studio' if studio else '')
+    source = 'MuJoCo 실행 기록 · 3D 재구성' if studio else '현재 모델 · MuJoCo 시뮬레이션 녹화'
+    updated = re.sub(r'(<p class="film-source">)[^<]*(</p>)',
+                     lambda match: match[1] + source + match[2], updated)
+    return re.sub(assets, lambda match: match[1] + version, updated)
 
 
 def main():

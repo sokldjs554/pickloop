@@ -368,8 +368,8 @@ check('a mismatched photo lookup shows an error while the aggregate evidence sta
     assert.equal(animations.size, 0);
   });
 }
-async function openFeaturedViewer(query) {
-  const current = {run_id:'current-lift-test', fault:'suction_once', policy:'recovery', seed:7,
+async function openFeaturedViewer(query, operator_view) {
+  const current = {operator_view, run_id:'current-lift-test', fault:'suction_once', policy:'recovery', seed:7,
     condition_id:fixtureRuns[0].condition_id, run_url:'data/runs/current-lift-test/run.json', success:true};
   const elements = new Map([...nodes.keys()].map(id => [id, new Node()]));
   const document = {...doc, baseURI:doc.baseURI + query, getElementById:id => elements.get(id)};
@@ -400,6 +400,12 @@ for (const query of ['', '?run=featured', '?run=current-lift-test']) {
     assert.deepEqual(paths.filter(path => path.includes('/data/runs/')), ['/nested/data/runs/current-lift-test/run.json']);
   });
 }
+const studioViewer = await openFeaturedViewer('?run=featured', 'media/operator-view/');
+check('the operator view follows the frame ID while RGB-D uses the original observation', () => {
+  assert.match(studioViewer.get('scene-image').src, /nested\/media\/operator-view\/00000.jpg$/);
+  assert.match(studioViewer.get('camera-image').src, /current-lift-test\/frames\/0-camera.jpg$/);
+  assert.match(studioViewer.get('recording-source').textContent, /기록 자세 재구성/);
+});
 const archive = await openFeaturedViewer('?run=fixture-recovery');
 check('archived deep links retain their original same-condition pairs with the featured event available', () => {
   assert.equal(archive.get('run-select').value, 'fixture-recovery');
