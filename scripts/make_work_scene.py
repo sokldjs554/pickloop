@@ -51,6 +51,11 @@ def encode(directory, frames, times, moments, media, crop):
                '-video_size', '576x360', '-framerate', str(FPS), '-i', 'pipe:0', '-an',
                '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p',
                '-movflags', '+faststart', str(media / 'picking-recovery.mp4')]
+    def picture(frame, detail=False):
+        if detail and frame.get('tool_detail'):
+            return film_frame(directory / frame['tool_detail'], (0, 40, 640, 440))
+        return film_frame(directory / frame['scene'], crop)
+
     poster = next(i for i, f in enumerate(frames) if f['attached'] and f['state'] == 'TRANSPORT')
     # Duplicate recorded frames to preserve elapsed simulation time. Hold the last one for one second.
     ticks = ceil(times[-1] * FPS) + FPS
@@ -59,13 +64,14 @@ def encode(directory, frames, times, moments, media, crop):
         for tick in range(ticks):
             index = bisect_right(times, tick / FPS) - 1
             if last != index:
-                pixels = film_frame(directory / frames[index]['scene'], crop).tobytes()
+                frame = frames[index]
+                pixels = picture(frame, frame['state'] in ('SEAL', 'LIFT')).tobytes()
                 last = index
             encoder.stdin.write(pixels)
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError('could not encode the featured film')
-    film_frame(directory / frames[poster]['scene'], crop).save(media / 'picking-recovery.jpg', quality=93)
+    picture(frames[poster], detail=True).save(media / 'picking-recovery.jpg', quality=93)
     filters = ('fps=6,scale=480:300:flags=lanczos,split[a][b];'
                '[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer')
     run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(moments['seal']), '-i',

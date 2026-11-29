@@ -1,6 +1,6 @@
 {
-  "run_id": "suction_once-3000-recovery-f5e7ef",
-  "job_id": "job-fe2e9fabc3",
+  "run_id": "suction_once-3000-recovery-8d0422",
+  "job_id": "job-683334fe1f",
   "seed": 3000,
   "fault": "suction_once",
   "policy": "recovery",
@@ -8,10 +8,10 @@
   "success": true,
   "sku": "SKU-RED-A",
   "sim_duration_s": 24.84999999999924,
-  "wall_duration_s": 9.993759543009219,
+  "wall_duration_s": 10.68404688299779,
   "retries": 1,
   "condition_id": "heldout-3000-suction_once-44e395cbb17d",
-  "run_url": "data/runs/suction_once-3000-recovery-f5e7ef/run.json",
+  "run_url": "data/runs/suction_once-3000-recovery-8d0422/run.json",
   "film_crop": [
     18,
     55,
