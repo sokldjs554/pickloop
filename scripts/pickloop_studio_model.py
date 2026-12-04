@@ -217,7 +217,7 @@ def arms(parts, p):
     radial("Wiper seal",[(.015,-.012),(.016,-.009),(.016,-.005)],dark,stage)
     radial("Ground spindle",[(.0085,-.003),(.0085,.208)],p['steel'],slide)
 
-    # Offset vacuum manifold, spring-loaded nose and shallow seal on the logged contact plane.
+    # Offset vacuum manifold, enclosed guide and shallow seal on the logged contact plane.
     panel("Coupler flange",(0,0,.022),(.055,.043,.012),.009,trim,tool,bevel=.002)
     panel("Vacuum tool body",(0,0,.005),(.051,.040,.027),.008,alloy,tool,bevel=.003)
     panel("Valve cover",(0,-.020,.005),(.034,.003,.017),.0013,blue,tool)
@@ -227,15 +227,15 @@ def arms(parts, p):
         fitting.rotation_euler.y=pi/2
     line("PU service loop",[(.032,0,.006),(.040,0,.011),(.041,0,.034),
          (.035,0,.047),(.016,0,.043),(.009,0,.040)],.0028,dark,tool)
-    radial("Compensator piston",[(.0075,-.028),(.0075,-.007)],alloy,tool)
-    spring=[(.0098*cos(tau*i/16),.0098*sin(tau*i/16),-.024+.015*i/64) for i in range(65)]
-    line("Compliance spring",spring,.0013,p['steel'],tool)
-    radial("Cup backing ring",[(.009,-.028),(.015,-.027),(.015,-.024),
-           (.009,-.023)],trim,tool)
-    profile=[(.009,-.026),(.011,-.027),(.011,-.029),(.0095,-.0305),
-             (.010,-.032),(.021,-.037),(.022,-.0395),(.021,-.040),
-             (.018,-.040),(.008,-.034),(.006,-.029),(.006,-.026)]
-    radial("Low profile vacuum lip",list(reversed(profile)),p['rubber'],tool,close=True)
+    # A smooth cartridge hides the guide above the short polished stem.
+    panel("Anodized guide cartridge",(0,0,-.014),(.030,.025,.016),.005,trim,tool,bevel=.002)
+    radial("Ground guide stem",[(.007,-.027),(.007,-.020)],p['steel'],tool)
+    radial("Vacuum pad shoe",[(.016,-.034),(.016,-.031),(.011,-.026),
+           (.008,-.025)],alloy,tool)
+    # The single sealing skirt terminates at the original contact plane.
+    profile=[(.014,-.032),(.018,-.035),(.022,-.0385),(.022,-.040),
+             (.018,-.040),(.012,-.035),(.011,-.032)]
+    radial("Flat vacuum skirt",list(reversed(profile)),p['rubber'],tool,close=True)
 
 
 def tote(parent,p):
