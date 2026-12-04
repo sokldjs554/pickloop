@@ -1,8 +1,14 @@
 # PickLoop
 
-**상품을 집어 옮기고, 실패를 감지해 복구하거나 보류하는 로봇 시스템.**
+**주문한 상품을 찾아 옮기고, 배치가 확인된 주문을 포장 대기열에 넘기는 로봇 시스템.**
 
-PyBrain AI AI Robot Engineer(S/W) 지원 검토용 프로젝트다. MuJoCo CPU 물리 시뮬레이션에서 RGB-D 관측 → 학습한 상품 임베딩 → 3D 상면 추정 → SCARA 계획·구동 → Modbus 흡착 → 운반·해제 → 영상과 별도 정답으로 배치 확인을 실행한다. 기존 ReachBench의 실제 pick/place 구현을 조사한 뒤, 품목 구분·실패 복구·장치 통신·운영 증거를 신규 범위로 구현했다.
+| 면접에서 확인할 장면 | 실행 결과 |
+|---|---|
+| [첫 흡착 실패 후 재시도 영상](https://pickloop-robot-ops.ykh13571.chatgpt.site/#work-scene) | RGB-D 관측, 흡착 압력과 관절 기록으로 두 번째 시도에서 상자가 어디로 이동했는지 확인할 수 있다. |
+| [주문 한 개가 두 번 접수되는 조건](https://pickloop-robot-ops.ykh13571.chatgpt.site/packing.html) | 포장 수신기가 저장한 직후 HTTP 응답을 끊고 재시작했다. 같은 주문을 재전송하자 매번 저장하는 수신기는 2건, 주문 ID와 내용을 대조한 수신기는 1건을 기록했다. [원본과 재현](docs/packing-handoff.md) |
+| [지원자가 직접 수정한 운반 높이 규칙](https://github.com/sokldjs554/pickloop/pull/1) | 경로가 막힐 때만 높이를 올렸다. 개발 seed 200에서 보정 오차 작업은 26.935초에서 24.405초로 줄었고, 경로 차단 작업은 전후 모두 19.690초에 완료했다. |
+
+피킹·배치는 MuJoCo CPU에서 계산한다. 로봇과 포장 수신기 사이의 HTTP 통신, 송수신 양쪽 저장소, ROS 2 및 Modbus 소프트웨어 연동은 별도 프로세스로 시험했다. 실물 식료품 사진에는 별도의 인식 평가를 사용한다. [공고 대응표](docs/job-requirements-matrix.md) · [구현과 기여 범위](docs/contributions.md)
 
 [새 실물 사진 식별 · 등록 상품 정답과 미등록 오수락](https://pickloop-robot-ops.ykh13571.chatgpt.site/recognition) · [주문 상품 선택부터 배치·보류까지](https://pickloop-robot-ops.ykh13571.chatgpt.site/orders.html) · [주스 오인식 비교](docs/juice-gate.md) · [최신 물리 모델에서 운반 높이 직접 비교하기](docs/current-height.md)
 

@@ -437,8 +437,17 @@ def main():
     parser.add_argument('--weights', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--seed', type=int, default=21)
+    parser.add_argument('--packing-db', type=Path, help='queue the verified result for a packing station')
+    parser.add_argument('--order-id', help='stable upstream order identifier for a single-item order')
     args = parser.parse_args()
+    if (args.packing_db is None) != (args.order_id is None):
+        parser.error('--packing-db and --order-id must be supplied together')
+    if args.order_id is not None and not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', args.order_id):
+        parser.error('Invalid order identifier')
     result = run_case(args.case, args.order, args.out, Reader(args.weights), args.seed, args.volume_ml)
+    if args.packing_db is not None:
+        from .packing import enqueue
+        print(json.dumps(enqueue(args.packing_db, args.order_id, args.out/'result.json')))
     print(json.dumps({k: result[k] for k in ('id','case','order_sku','status','reason','selected')}, indent=2))
 
 

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>포장 인계 기록 · PickLoop</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="packing.css">
+  <script defer src="packing.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./#work-scene"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>PickLoop<span>OPERATOR CONSOLE</span></strong></a><nav aria-label="관련 화면"><a href="./#work-scene">피킹 영상</a><a href="orders.html">주문별 배치</a></nav></header>
+  <main class="packing">
+    <header><p class="context">MuJoCo 피킹 기록 / 로컬 HTTP 인계 시험</p>
+      <h1>상품 한 개, 포장 접수 한 건</h1>
+      <p>로봇이 1 L 오렌지주스를 옮겼습니다. 포장 측이 접수를 저장한 직후 연결이 끊기면, 같은 주문을 다시 보내도 수량이 한 개로 유지될까요?</p></header>
+    <section class="record" aria-labelledby="record-title">
+      <figure><img src="data/packing-confirmed.jpg" alt="모의 작업대에서 오렌지주스 한 개를 파란 상자에 배치한 뒤 촬영한 확인 영상">
+        <figcaption>배치 확인 카메라 · 오렌지주스 1 L × 1</figcaption></figure>
+      <div class="record-text"><h2 id="record-title">주문 인계 이력</h2>
+        <div id="stages" role="group" aria-label="검증할 단계"></div>
+        <div id="reading" aria-live="polite"><p id="stage-description">통신 기록을 불러오는 중입니다.</p>
+          <dl><div><dt>피킹 측 전송 대기열</dt><dd id="queue">—</dd></div><div><dt>포장 측 접수</dt><dd id="count">—</dd></div><div><dt>송신 측 HTTP 응답</dt><dd id="http">—</dd></div></dl></div>
+        <a href="data/packing-handoff.json">단계별 HTTP·저장 기록 JSON</a>
+      </div>
+    </section>
+    <p id="comparison" class="pair-result"></p>
+    <section><h2>어떤 주문을 포장 측에 넘겼나</h2><p id="summary"></p>
+      <div class="scroll"><table><thead><tr><th scope="col">피킹 조건</th><th scope="col">포장 접수</th><th scope="col">판정 근거</th><th scope="col">피킹 원본</th></tr></thead><tbody id="orders"></tbody></table></div>
+    </section>
+    <footer><a href="https://github.com/sokldjs554/pickloop/blob/main/docs/packing-handoff.md">통신 규약과 재현 명령</a><a href="./#work-scene">피킹 작업 영상</a></footer>
+    <noscript>단계별 결과는 <a href="data/packing-handoff.json">검증 기록 JSON</a>에서 읽을 수 있습니다.</noscript>
+  </main>
+</body>
+</html>

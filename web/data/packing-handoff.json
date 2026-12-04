@@ -1,0 +1,217 @@
+{
+  "inputs": [
+    {
+      "case": "duplicate",
+      "sha256": "b186d53226baceeff87750b63d56d4bbb3dda12baa4cd7b2a23ac2ca485deb3e",
+      "path": "runs/order-pick/duplicate/result.json"
+    },
+    {
+      "case": "orange",
+      "sha256": "6731190dea70c6bd459d1de606d9cb687c5b513e3dcd6a7920313031daf473a4",
+      "path": "runs/order-pick/orange/result.json"
+    },
+    {
+      "case": "orange-swapped",
+      "sha256": "3344695a8d0b569240ecee2025f923df0aee2503403917f71c10a56d8f8e1576",
+      "path": "runs/order-pick/orange-swapped/result.json"
+    },
+    {
+      "case": "mixed",
+      "sha256": "3d25396eb9abcd68ea0903dc67fce487a7b8d046e73e9d0869795c900334213d",
+      "path": "runs/order-pick/mixed/result.json"
+    },
+    {
+      "case": "mixed-standard",
+      "sha256": "66589ef0f0126086dd475853966648e175d4b6c7b4ded1de1e9f50a73186086f",
+      "path": "runs/order-pick/mixed-standard/result.json"
+    },
+    {
+      "case": "unreadable",
+      "sha256": "5402464e90db36bb169e44a3769638e6a484a7f62a7790be78bdcca769f65f51",
+      "path": "runs/order-pick/unreadable/result.json"
+    },
+    {
+      "case": "absent",
+      "sha256": "adb475aaa97025151e48997ee3b0e22ce80318a3e98b00e5f55cea1b294bfed9",
+      "path": "runs/order-pick/absent/result.json"
+    },
+    {
+      "case": "wrong-volume",
+      "sha256": "403fa6f47d76c34d55c368ad379da7751d16185dd0363662c18a57ff8f185834",
+      "path": "runs/order-pick/wrong-volume/result.json"
+    },
+    {
+      "case": "unspecified-volume",
+      "sha256": "932e66f5cb4fb1c89ad13cb6db50bb76a32f2dfc98f2e090c5136a11ab878302",
+      "path": "runs/order-pick/unspecified-volume/result.json"
+    },
+    {
+      "case": "unreadable-volume",
+      "sha256": "cadc18e9a0145ccec9fba930de00118adc2c28c9d6dc43da7c756fd38456cff4",
+      "path": "runs/order-pick/unreadable-volume/result.json"
+    },
+    {
+      "case": "fresh-24",
+      "sha256": "385c34738d618aba7b2d02211acfebf3c9e9681c3e752cdf7d79bc7f5cbe219b",
+      "path": "runs/packing-picks/fresh-24/result.json"
+    },
+    {
+      "case": "held-24",
+      "sha256": "dcb7e4134e67d836268d7d38fb99bc8b6bdcc11753ae22f7e981a2dc74ca8e2b",
+      "path": "runs/packing-picks/held-24/result.json"
+    }
+  ],
+  "trace": [
+    {
+      "stage": "queued",
+      "queue": "PENDING",
+      "receipts": 0,
+      "http": null,
+      "upstream_http": null
+    },
+    {
+      "stage": "offline",
+      "queue": "PENDING",
+      "receipts": 0,
+      "http": null,
+      "upstream_http": null
+    },
+    {
+      "stage": "reply_lost",
+      "queue": "PENDING",
+      "receipts": 1,
+      "http": null,
+      "upstream_http": 201
+    },
+    {
+      "stage": "restarted",
+      "queue": "ACKED",
+      "receipts": 1,
+      "http": 200,
+      "upstream_http": null
+    },
+    {
+      "stage": "conflict",
+      "queue": "ACKED",
+      "receipts": 1,
+      "http": 409,
+      "upstream_http": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "duplicate",
+      "state": "ACKED",
+      "order_id": "pick-duplicate"
+    },
+    {
+      "case": "orange",
+      "state": "ACKED",
+      "order_id": "pick-orange"
+    },
+    {
+      "case": "orange-swapped",
+      "state": "ACKED",
+      "order_id": "pick-orange-swapped"
+    },
+    {
+      "case": "mixed",
+      "state": "ACKED",
+      "order_id": "pick-mixed"
+    },
+    {
+      "case": "mixed-standard",
+      "state": "HELD",
+      "reason": "ORDER_NOT_FOUND"
+    },
+    {
+      "case": "unreadable",
+      "state": "HELD",
+      "reason": "ORDER_LABEL_UNCONFIRMED"
+    },
+    {
+      "case": "absent",
+      "state": "HELD",
+      "reason": "ORDER_NOT_FOUND"
+    },
+    {
+      "case": "wrong-volume",
+      "state": "HELD",
+      "reason": "ORDER_VOLUME_MISMATCH"
+    },
+    {
+      "case": "unspecified-volume",
+      "state": "HELD",
+      "reason": "ORDER_VOLUME_AMBIGUOUS"
+    },
+    {
+      "case": "unreadable-volume",
+      "state": "HELD",
+      "reason": "ORDER_VOLUME_UNCONFIRMED"
+    },
+    {
+      "case": "fresh-24",
+      "state": "ACKED",
+      "order_id": "pick-fresh-24"
+    },
+    {
+      "case": "held-24",
+      "state": "HELD",
+      "reason": "ORDER_VOLUME_MISMATCH"
+    }
+  ],
+  "receipts": [
+    {
+      "order_id": "pick-duplicate",
+      "sku": "God-Morgon-Orange-Juice",
+      "quantity": 1,
+      "volume_ml": 1000,
+      "result_sha256": "b186d53226baceeff87750b63d56d4bbb3dda12baa4cd7b2a23ac2ca485deb3e"
+    },
+    {
+      "order_id": "pick-fresh-24",
+      "sku": "God-Morgon-Orange-Juice",
+      "quantity": 1,
+      "volume_ml": 1000,
+      "result_sha256": "385c34738d618aba7b2d02211acfebf3c9e9681c3e752cdf7d79bc7f5cbe219b"
+    },
+    {
+      "order_id": "pick-mixed",
+      "sku": "God-Morgon-Orange-Red-Grapefruit-Juice",
+      "quantity": 1,
+      "volume_ml": null,
+      "result_sha256": "3d25396eb9abcd68ea0903dc67fce487a7b8d046e73e9d0869795c900334213d"
+    },
+    {
+      "order_id": "pick-orange",
+      "sku": "God-Morgon-Orange-Juice",
+      "quantity": 1,
+      "volume_ml": null,
+      "result_sha256": "6731190dea70c6bd459d1de606d9cb687c5b513e3dcd6a7920313031daf473a4"
+    },
+    {
+      "order_id": "pick-orange-swapped",
+      "sku": "God-Morgon-Orange-Juice",
+      "quantity": 1,
+      "volume_ml": null,
+      "result_sha256": "3344695a8d0b569240ecee2025f923df0aee2503403917f71c10a56d8f8e1576"
+    }
+  ],
+  "conflicting_sender": {
+    "order_id": "pick-fresh-24",
+    "http": 409,
+    "state": "CONFLICT"
+  },
+  "lost_reply_comparison": {
+    "order_id": "pick-fresh-24",
+    "result_sha256": "385c34738d618aba7b2d02211acfebf3c9e9681c3e752cdf7d79bc7f5cbe219b",
+    "append_only_receipts": 2,
+    "unique_order_receipts": 1
+  },
+  "summary": {
+    "orders": 12,
+    "received": 5,
+    "held": 7,
+    "units": 5
+  }
+}

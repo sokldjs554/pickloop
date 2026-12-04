@@ -1,0 +1,931 @@
+{
+  "schema_version": 2,
+  "id": "held-24",
+  "case": "duplicate",
+  "order_sku": "God-Morgon-Orange-Juice",
+  "order_volume_ml": 500,
+  "quantity": 1,
+  "seed": 24,
+  "started_unix_ns": 1796398563820067062,
+  "sensor": "MuJoCo rendered RGB-D overview + steerable optical zoom",
+  "catalogue_classes": 81,
+  "head_sha256": "55b1af5108cb748b05702f14976a9bee471872730ce5221ad2c9be16a906fcd1",
+  "encoder_sha256": "04d27f3400d059fc0cfd7d17dd1909a75bf3ea8fb3eeb48b97cb99e57ee20081",
+  "fixture_manifest_sha256": "fdddd41cdaed69a5f8986ec6ea1e2ac443047d3c84c73a89b96ac426703fa746",
+  "status": "HELD",
+  "reason": "ORDER_VOLUME_MISMATCH",
+  "selected": null,
+  "candidates": [
+    {
+      "candidate_id": "source-1",
+      "bbox_xywh_px": [
+        164,
+        281,
+        34,
+        28
+      ],
+      "position_m": [
+        0.2027248261203346,
+        -0.11877327347069344,
+        0.11053795980599035
+      ],
+      "uncertainty_m": 0.002083643895226007,
+      "depth_valid_ratio": 1.0,
+      "source_observation_id": "held-24-obs-0001",
+      "zoom": {
+        "observation_id": "held-24-zoom-0002",
+        "sim_time_s": 0.5,
+        "received_monotonic_ns": 2552219170798,
+        "resolution_px": [
+          480,
+          480
+        ],
+        "calibration_id": "virtual-zoom-command-v1",
+        "K": [
+          [
+            6545.156671436088,
+            0.0,
+            240.0
+          ],
+          [
+            0.0,
+            6545.156671436088,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_base_camera": [
+          [
+            0.9947691423015121,
+            0.009693403485761535,
+            -0.10168771535232812,
+            0.33
+          ],
+          [
+            0.0,
+            -0.9954872833053159,
+            -0.09489504084725317,
+            0.0
+          ],
+          [
+            -0.10214868342134362,
+            0.094398658392289,
+            -0.9902800309856915,
+            1.35
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "zoom_camera": "source-1-camera.png",
+      "zoom_depth": "source-1-depth.npz",
+      "crop": "source-1-face.png",
+      "corners_px": [
+        [
+          62.0,
+          110.0
+        ],
+        [
+          395.0,
+          93.0
+        ],
+        [
+          409.0,
+          364.0
+        ],
+        [
+          79.0,
+          379.0
+        ]
+      ],
+      "corners_base_m": [
+        [
+          0.16847573256572573,
+          -0.09411143035593392,
+          0.11053795980599035
+        ],
+        [
+          0.23238532240058998,
+          -0.09037511963551086,
+          0.11053795980599035
+        ],
+        [
+          0.23518473744075985,
+          -0.14225675845892552,
+          0.11053795980599035
+        ],
+        [
+          0.1716331294656585,
+          -0.14589980134381889,
+          0.11053795980599035
+        ]
+      ],
+      "top_yaw_rad": 0.05839597332204239,
+      "confirmation": {
+        "camera": {
+          "observation_id": "held-24-zoom-0003",
+          "sim_time_s": 0.5,
+          "received_monotonic_ns": 2552302220078,
+          "resolution_px": [
+            480,
+            480
+          ],
+          "calibration_id": "virtual-zoom-command-v1",
+          "K": [
+            [
+              5975.478285274874,
+              0.0,
+              240.0
+            ],
+            [
+              0.0,
+              5975.478285274874,
+              240.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "T_base_camera": [
+            [
+              0.9947691423015121,
+              0.009693403485761535,
+              -0.10168771535232812,
+              0.33
+            ],
+            [
+              0.0,
+              -0.9954872833053159,
+              -0.09489504084725317,
+              0.0
+            ],
+            [
+              -0.10214868342134362,
+              0.094398658392289,
+              -0.9902800309856915,
+              1.35
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "image": "source-1-second-camera.png",
+        "crop": "source-1-second-face.png",
+        "depth": "source-1-second-depth.npz",
+        "corners_px": [
+          [
+            78.0,
+            121.0
+          ],
+          [
+            382.0,
+            105.0
+          ],
+          [
+            395.0,
+            353.0
+          ],
+          [
+            93.0,
+            367.0
+          ]
+        ],
+        "corners_base_m": [
+          [
+            0.168583099683151,
+            -0.09404439912114651,
+            0.11053795980599035
+          ],
+          [
+            0.23248759214451026,
+            -0.09020828805813931,
+            0.11053795980599035
+          ],
+          [
+            0.23533348577057828,
+            -0.14221136687861208,
+            0.11053795980599035
+          ],
+          [
+            0.17163029316963044,
+            -0.14592065634379667,
+            0.11053795980599035
+          ]
+        ],
+        "top_yaw_rad": 0.059956868384056054
+      },
+      "generic": {
+        "top1": "Arla-Natural-Mild-Low-Fat-Yoghurt",
+        "support": 0.22734205424785614,
+        "score": 0.29323872923851013,
+        "margin": 0.04145684838294983,
+        "prediction": "UNKNOWN"
+      },
+      "carton_gate": {
+        "top1": "Arla-Natural-Mild-Low-Fat-Yoghurt",
+        "support": 0.22734205424785614,
+        "score": 0.29323872923851013,
+        "margin": 0.04145684838294983,
+        "prediction": "UNKNOWN",
+        "generic_top1": "Arla-Natural-Mild-Low-Fat-Yoghurt",
+        "generic_prediction": "UNKNOWN",
+        "decision_source": "generic",
+        "panel_prediction": null,
+        "panel_reason": null,
+        "panel_inliers": null,
+        "panel_color_similarity": null,
+        "panel_color_gap": null
+      },
+      "shipping_label": {
+        "prediction": "UNKNOWN",
+        "reason": "catalogue_hold_or_unstocked",
+        "reads": []
+      },
+      "prediction": "UNKNOWN",
+      "decision_source": "hold"
+    },
+    {
+      "candidate_id": "source-2",
+      "bbox_xywh_px": [
+        224,
+        315,
+        34,
+        30
+      ],
+      "position_m": [
+        0.33112850870673616,
+        -0.19369329247658962,
+        0.11046902892879917
+      ],
+      "uncertainty_m": 0.0020626715548082725,
+      "depth_valid_ratio": 1.0,
+      "source_observation_id": "held-24-obs-0001",
+      "zoom": {
+        "observation_id": "held-24-zoom-0004",
+        "sim_time_s": 0.5,
+        "received_monotonic_ns": 2552378032299,
+        "resolution_px": [
+          480,
+          480
+        ],
+        "calibration_id": "virtual-zoom-command-v1",
+        "K": [
+          [
+            6545.156671436088,
+            0.0,
+            240.0
+          ],
+          [
+            0.0,
+            6545.156671436088,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_base_camera": [
+          [
+            0.9999995855570109,
+            -0.00014056128637794947,
+            0.0008995156093419958,
+            0.33
+          ],
+          [
+            -0.0,
+            -0.9880100279074436,
+            -0.15438971712627989,
+            0.0
+          ],
+          [
+            0.0009104316595319639,
+            0.15438965314054404,
+            -0.9880096184336142,
+            1.35
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "zoom_camera": "source-2-camera.png",
+      "zoom_depth": "source-2-depth.npz",
+      "crop": "source-2-face.png",
+      "corners_px": [
+        [
+          65.0,
+          124.0
+        ],
+        [
+          397.0,
+          95.0
+        ],
+        [
+          421.0,
+          362.0
+        ],
+        [
+          90.0,
+          392.0
+        ]
+      ],
+      "corners_base_m": [
+        [
+          0.2976780079811989,
+          -0.17124656079609332,
+          0.11046902892879906
+        ],
+        [
+          0.36111907784608854,
+          -0.16566314241302718,
+          0.11046902892879906
+        ],
+        [
+          0.36592479024218244,
+          -0.21743670382868152,
+          0.11046902892879906
+        ],
+        [
+          0.3022724312173908,
+          -0.2232848514662272,
+          0.11046902892879906
+        ]
+      ],
+      "top_yaw_rad": 0.08778334347960748,
+      "confirmation": {
+        "camera": {
+          "observation_id": "held-24-zoom-0005",
+          "sim_time_s": 0.5,
+          "received_monotonic_ns": 2552479583725,
+          "resolution_px": [
+            480,
+            480
+          ],
+          "calibration_id": "virtual-zoom-command-v1",
+          "K": [
+            [
+              5975.478285274874,
+              0.0,
+              240.0
+            ],
+            [
+              0.0,
+              5975.478285274874,
+              240.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "T_base_camera": [
+            [
+              0.9999995855570109,
+              -0.00014056128637794947,
+              0.0008995156093419958,
+              0.33
+            ],
+            [
+              -0.0,
+              -0.9880100279074436,
+              -0.15438971712627989,
+              0.0
+            ],
+            [
+              0.0009104316595319639,
+              0.15438965314054404,
+              -0.9880096184336142,
+              1.35
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "image": "source-2-second-camera.png",
+        "crop": "source-2-second-face.png",
+        "depth": "source-2-second-depth.npz",
+        "corners_px": [
+          [
+            80.0,
+            134.0
+          ],
+          [
+            384.0,
+            108.0
+          ],
+          [
+            405.0,
+            352.0
+          ],
+          [
+            103.0,
+            378.0
+          ]
+        ],
+        "corners_base_m": [
+          [
+            0.29762958730948036,
+            -0.1712261775157915,
+            0.11046902892879906
+          ],
+          [
+            0.3612585176606922,
+            -0.16574324385860517,
+            0.11046902892879906
+          ],
+          [
+            0.36587353222412655,
+            -0.21756893561407412,
+            0.11046902892879906
+          ],
+          [
+            0.3022612732040828,
+            -0.2231199933831765,
+            0.11046902892879906
+          ]
+        ],
+        "top_yaw_rad": 0.08595811488345734
+      },
+      "generic": {
+        "top1": "God-Morgon-Orange-Juice",
+        "support": 0.7680522799491882,
+        "score": 0.8681656122207642,
+        "margin": 0.7203350067138672,
+        "prediction": "God-Morgon-Orange-Juice"
+      },
+      "carton_gate": {
+        "top1": "God-Morgon-Orange-Juice",
+        "support": 0.7680522799491882,
+        "score": 0.8681656122207642,
+        "margin": 0.7203350067138672,
+        "prediction": "UNKNOWN",
+        "generic_top1": "God-Morgon-Orange-Juice",
+        "generic_prediction": "God-Morgon-Orange-Juice",
+        "decision_source": "generic",
+        "panel_prediction": null,
+        "panel_reason": null,
+        "panel_inliers": null,
+        "panel_color_similarity": null,
+        "panel_color_gap": null,
+        "juice_gate_original": "God-Morgon-Orange-Juice",
+        "juice_gate_reason": "no_single_panel",
+        "juice_gate_text": []
+      },
+      "shipping_label": {
+        "prediction": "God-Morgon-Orange-Juice",
+        "reason": "catalogue_and_shipping_label_agree",
+        "reads": [
+          "GOD MORGON Z ORANGE 1000 ML",
+          "GOD MORGON ORANGE 1000ML"
+        ],
+        "volume_ml": 1000,
+        "volume_status": "confirmed"
+      },
+      "prediction": "God-Morgon-Orange-Juice",
+      "decision_source": "catalogue_and_shipping_label_ocr"
+    },
+    {
+      "candidate_id": "source-3",
+      "bbox_xywh_px": [
+        297,
+        299,
+        36,
+        30
+      ],
+      "position_m": [
+        0.49163934073062987,
+        -0.159464125122885,
+        0.11036602181889754
+      ],
+      "uncertainty_m": 0.0021301959998360725,
+      "depth_valid_ratio": 1.0,
+      "source_observation_id": "held-24-obs-0001",
+      "zoom": {
+        "observation_id": "held-24-zoom-0006",
+        "sim_time_s": 0.5,
+        "received_monotonic_ns": 2552572583330,
+        "resolution_px": [
+          480,
+          480
+        ],
+        "calibration_id": "virtual-zoom-command-v1",
+        "K": [
+          [
+            6545.156671436088,
+            0.0,
+            240.0
+          ],
+          [
+            0.0,
+            6545.156671436088,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_base_camera": [
+          [
+            0.9916057500079469,
+            -0.016360493703597753,
+            0.12825899889267622,
+            0.33
+          ],
+          [
+            -0.0,
+            -0.9919623997406081,
+            -0.12653298977284186,
+            0.0
+          ],
+          [
+            0.12929824651238309,
+            0.12547084022444674,
+            -0.9836356193744685,
+            1.35
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "zoom_camera": "source-3-camera.png",
+      "zoom_depth": "source-3-depth.npz",
+      "crop": "source-3-face.png",
+      "corners_px": [
+        [
+          87.0,
+          93.0
+        ],
+        [
+          415.0,
+          120.0
+        ],
+        [
+          389.0,
+          387.0
+        ],
+        [
+          63.0,
+          361.0
+        ]
+      ],
+      "corners_base_m": [
+        [
+          0.46210546033704436,
+          -0.13061153428869798,
+          0.11036602181889754
+        ],
+        [
+          0.5256605064492601,
+          -0.13670482646949345,
+          0.11036602181889754
+        ],
+        [
+          0.5207423358585447,
+          -0.18864615019039574,
+          0.11036602181889754
+        ],
+        [
+          0.45731090306629674,
+          -0.18235696975322785,
+          0.11036602181889754
+        ]
+      ],
+      "top_yaw_rad": -0.09558210182446292,
+      "confirmation": {
+        "camera": {
+          "observation_id": "held-24-zoom-0007",
+          "sim_time_s": 0.5,
+          "received_monotonic_ns": 2552682081709,
+          "resolution_px": [
+            480,
+            480
+          ],
+          "calibration_id": "virtual-zoom-command-v1",
+          "K": [
+            [
+              5975.478285274874,
+              0.0,
+              240.0
+            ],
+            [
+              0.0,
+              5975.478285274874,
+              240.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "T_base_camera": [
+            [
+              0.9916057500079469,
+              -0.016360493703597753,
+              0.12825899889267622,
+              0.33
+            ],
+            [
+              -0.0,
+              -0.9919623997406081,
+              -0.12653298977284186,
+              0.0
+            ],
+            [
+              0.12929824651238309,
+              0.12547084022444674,
+              -0.9836356193744685,
+              1.35
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "image": "source-3-second-camera.png",
+        "crop": "source-3-second-face.png",
+        "depth": "source-3-second-depth.npz",
+        "corners_px": [
+          [
+            101.0,
+            105.0
+          ],
+          [
+            400.0,
+            131.0
+          ],
+          [
+            376.0,
+            374.0
+          ],
+          [
+            78.0,
+            350.0
+          ]
+        ],
+        "corners_base_m": [
+          [
+            0.4622499609981227,
+            -0.13044602475169523,
+            0.11036602181889754
+          ],
+          [
+            0.5257104183518606,
+            -0.13682348500816321,
+            0.11036602181889754
+          ],
+          [
+            0.5207354878822346,
+            -0.18860196483445768,
+            0.11036602181889754
+          ],
+          [
+            0.45722535676291975,
+            -0.18225565170854688,
+            0.11036602181889754
+          ]
+        ],
+        "top_yaw_rad": -0.10015875232115301
+      },
+      "generic": {
+        "top1": "God-Morgon-Orange-Juice",
+        "support": 0.7595693469047546,
+        "score": 0.7929607033729553,
+        "margin": 0.6292261481285095,
+        "prediction": "God-Morgon-Orange-Juice"
+      },
+      "carton_gate": {
+        "top1": "God-Morgon-Orange-Juice",
+        "support": 0.7595693469047546,
+        "score": 0.7929607033729553,
+        "margin": 0.6292261481285095,
+        "prediction": "UNKNOWN",
+        "generic_top1": "God-Morgon-Orange-Juice",
+        "generic_prediction": "God-Morgon-Orange-Juice",
+        "decision_source": "generic",
+        "panel_prediction": null,
+        "panel_reason": null,
+        "panel_inliers": null,
+        "panel_color_similarity": null,
+        "panel_color_gap": null,
+        "juice_gate_original": "God-Morgon-Orange-Juice",
+        "juice_gate_reason": "no_single_panel",
+        "juice_gate_text": []
+      },
+      "shipping_label": {
+        "prediction": "God-Morgon-Orange-Juice",
+        "reason": "catalogue_and_shipping_label_agree",
+        "reads": [
+          "GOD MORGON _ ORANGE 1000 ML",
+          "GOD MORGON | ORANGE 1000 ML"
+        ],
+        "volume_ml": 1000,
+        "volume_status": "confirmed"
+      },
+      "prediction": "God-Morgon-Orange-Juice",
+      "decision_source": "catalogue_and_shipping_label_ocr"
+    }
+  ],
+  "placement_camera": {
+    "verified": false
+  },
+  "overview": {
+    "observation_id": "held-24-obs-0001",
+    "sim_time_s": 0.5,
+    "received_monotonic_ns": 2552042148598,
+    "resolution_px": [
+      480,
+      480
+    ],
+    "calibration_id": "pnp-six-dots-v1",
+    "K": [
+      [
+        579.4112549695428,
+        0.0,
+        240.0
+      ],
+      [
+        0.0,
+        579.4112549695428,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_base_camera": [
+      [
+        0.9999998078465409,
+        -9.095242726108623e-05,
+        -0.0006132165502925356,
+        0.3319045747974593
+      ],
+      [
+        -9.103758043729627e-05,
+        -0.9999999862182706,
+        -0.00013883665805359099,
+        -0.0009071051901887369
+      ],
+      [
+        -0.0006132039143103082,
+        0.00013889245712666963,
+        -0.9999998023449028,
+        1.3504559576207849
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "destination": {
+    "observation_id": "held-24-obs-0001",
+    "center_xy_m": [
+      0.3401223411982197,
+      0.1848663426933134
+    ],
+    "inner_size_m": [
+      0.20403332444096478,
+      0.14522079641435598
+    ],
+    "yaw_rad": 0.19990194444704246,
+    "floor_z_m": 0.07242491293891296,
+    "rim_z_m": 0.12842092622437273,
+    "rim_points": 1366,
+    "floor_points": 4297
+  },
+  "stop": {
+    "motion_settled": true,
+    "distance_limited": false,
+    "contact_pairs": [],
+    "valve_retained": false
+  },
+  "evaluation": {
+    "verified": false,
+    "delivered_sku": null,
+    "delivered_volume_ml": null,
+    "count_in_bin": 0,
+    "objects": [
+      {
+        "sku": "God-Morgon-Orange-Juice",
+        "volume_ml": 1000,
+        "fixture_texture": "orange-1000ml.png",
+        "position_m": [
+          0.33185290416013535,
+          -0.19474113421780673,
+          0.08498658277401176
+        ],
+        "speed_m_s": 2.947800337161392e-11,
+        "in_bin": false
+      },
+      {
+        "sku": "God-Morgon-Orange-Juice",
+        "volume_ml": 1000,
+        "fixture_texture": "orange-1000ml.png",
+        "position_m": [
+          0.4917937076633371,
+          -0.15980800697976072,
+          0.08498658277401176
+        ],
+        "speed_m_s": 2.9477899288210386e-11,
+        "in_bin": false
+      },
+      {
+        "sku": "Unregistered-Mint-Tea",
+        "volume_ml": null,
+        "fixture_texture": "mint.png",
+        "position_m": [
+          0.20192637522257748,
+          -0.11832750454777874,
+          0.08498658277401176
+        ],
+        "speed_m_s": 2.947795479935412e-11,
+        "in_bin": false
+      }
+    ],
+    "attached_at_finish": false,
+    "drops": 0,
+    "collisions": 0,
+    "wrong_placements": 0
+  },
+  "frames": [
+    {
+      "stage": "OBSERVE",
+      "sim_time_s": 0.5,
+      "image": "00-observe.jpg"
+    },
+    {
+      "stage": "HELD",
+      "sim_time_s": 0.95,
+      "image": "01-held.jpg"
+    }
+  ],
+  "trace": [
+    {
+      "stage": "OBSERVE",
+      "sim_time_s": 0.5,
+      "tcp_m": [
+        0.19000000000000003,
+        -0.32,
+        0.34
+      ],
+      "pressure_kpa": 0.0,
+      "valve_on": false,
+      "observation_id": "held-24-obs-0001"
+    },
+    {
+      "stage": "HELD",
+      "sim_time_s": 0.95,
+      "tcp_m": [
+        0.19000000000000003,
+        -0.32,
+        0.34
+      ],
+      "pressure_kpa": 0.0,
+      "valve_on": false,
+      "reason": "ORDER_VOLUME_MISMATCH"
+    }
+  ],
+  "clip": null,
+  "clip_fps": 6,
+  "clip_frames": 0,
+  "finished_sim_time_s": 0.95,
+  "finished_unix_ns": 1796398565949062025
+}

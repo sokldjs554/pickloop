@@ -70,3 +70,7 @@ Codex가 기존 매장 사진의 사과 바코드와 혼합주스 인쇄 표기 
 Codex가 혼합주스와 오렌지의 옆면 판독, 유사 포장 판정, 짧은 소매 바코드 판독을 보완했다. 동일 사진을 파일 선택창으로 다시 실행해 상품명과 주문 결과를 기록했다. [옆면 사진별 전후 기록](experiments/side-print-evidence/) · [미등록 사진별 기록](experiments/side-unknown-challenge/)
 
 사용자는 T4 노트북에서 Isaac Sim 낙하 시험의 물리 결과를 출력하고 공유했다. [180스텝 측정값과 종료 오류](hardware-acceptance.md#isaac-sim-실행-환경)
+
+## 포장 인계 검증
+
+Codex가 기존 주문 피킹에 전송 대기열과 모의 포장 수신기를 연결하고, seed 24의 MuJoCo 주문 두 건과 응답 유실 비교를 실행했다. [변경 범위와 재현](packing-handoff.md)
