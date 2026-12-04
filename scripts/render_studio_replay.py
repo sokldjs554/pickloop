@@ -24,6 +24,7 @@ WEB = SCRIPTS.parent / "web"
 FPS = 20
 # Camera positions are in the shared MuJoCo world frame, looking across the pick path.
 WIDE = ((1.06, -1.31, .95), (.25, -.015, .31), 33)
+OPENING = ((-.53, -1.55, 1.01), (.24, -.035, .32), 39)
 CONTACT = ((.92, -.43, .27), (.378, -.171, .142), 60)
 TRANSFER = ((1.37, -.31, .64), (.36, .018, .246), 53)
 PLACE = ((.97, -.045, .46), (.38, .215, .16), 58)
@@ -82,6 +83,8 @@ def setup(width, samples):
 
 
 def film_camera(t, pose):
+    if t < 2.00:
+        return OPENING
     if 2.00 <= t < 5.60 or 10.25 <= t < 13.6:
         travel = max(0, pose["parcel_a"][2] - .085)
         eye, target, lens = CONTACT
@@ -141,7 +144,6 @@ def main():
             stamp = round(start + t, 6)
             render(stamp, film_camera(t, poses[stamp]), args.output / f"preview-{tick}.jpg")
         return
-    # The cover uses the same camera and recorded lift pose at a larger print resolution.
     if not args.poster_only:
         for frame in record["frames"]:
             render(frame["sim_time"], WIDE, args.output / "operator-view" / f"{frame['frame_id']:05d}.jpg")
@@ -152,13 +154,14 @@ def main():
             render(stamp, film_camera(t, poses[stamp]), args.output / "film" / f"{tick:05d}.jpg")
     lift = next(e["sim_time"] for e in record["events"]
                 if (e["event"], e["state"], e["attempt"]) == ("STATE_ENTER", "LIFT", 2))
-    elapsed = round((lift - start + .78) * FPS) / FPS
+    elapsed = round((lift - start + 1.5) * FPS) / FPS
     stamp = round(start + elapsed, 6)
     cache.clear()
     scene.render.resolution_x, scene.render.resolution_y = 1600, 900
     scene.cycles.samples = 24
     scene.cycles.denoising_quality = "HIGH"
-    render(stamp, film_camera(elapsed, poses[stamp]), args.output / "poster.jpg")
+    # Frame the complete arm and its load at the recorded lift.
+    render(stamp, ((-.52, -1.47, .91), (.22, -.13, .36), 40), args.output / "poster.jpg")
     if not args.poster_only:
         (args.output / "run-id.txt").write_text(motion["run_id"])
 

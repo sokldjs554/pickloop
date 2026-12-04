@@ -11,7 +11,7 @@
   <main class="packing">
     <header><p class="context">MuJoCo 피킹 기록 / 로컬 HTTP 인계 시험</p>
       <h1>상품 한 개, 포장 접수 한 건</h1>
-      <p>로봇이 1 L 오렌지주스를 옮겼습니다. 포장 측이 접수를 저장한 직후 연결이 끊기면, 같은 주문을 다시 보내도 수량이 한 개로 유지될까요?</p></header>
+      <p>로봇이 옮긴 1 L 오렌지주스 한 개를 포장 측이 접수했습니다. 응답이 끊겨 같은 주문을 다시 보냈고, 접수 기록은 한 건으로 유지됐습니다.</p></header>
     <section class="record" aria-labelledby="record-title">
       <figure><img src="data/packing-confirmed.jpg" alt="모의 작업대에서 오렌지주스 한 개를 파란 상자에 배치한 뒤 촬영한 확인 영상">
         <figcaption>배치 확인 카메라 · 오렌지주스 1 L × 1</figcaption></figure>
@@ -23,7 +23,7 @@
       </div>
     </section>
     <p id="comparison" class="pair-result"></p>
-    <section><h2>어떤 주문을 포장 측에 넘겼나</h2><p id="summary"></p>
+    <section><h2>1 L 주문은 배치 완료, 500 mL 주문은 규격 불일치로 보류</h2><p id="summary"></p>
       <div class="scroll"><table><thead><tr><th scope="col">피킹 조건</th><th scope="col">포장 접수</th><th scope="col">판정 근거</th><th scope="col">피킹 원본</th></tr></thead><tbody id="orders"></tbody></table></div>
     </section>
     <footer><a href="https://github.com/sokldjs554/pickloop/blob/main/docs/packing-handoff.md">통신 규약과 재현 명령</a><a href="./#work-scene">피킹 작업 영상</a></footer>

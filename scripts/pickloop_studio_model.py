@@ -75,18 +75,6 @@ def panel(name, pos, size, radius, mat, parent=None, bevel=.001):
     return surface(name,loops,mat,pos,parent)
 
 
-def shell(name, parent, length, radii, rings, mat, pos=(0,0,0)):
-    # Each station changes the inset of the casting on its way to the crown.
-    def ring(inset,z):
-        pts=[]
-        for cx,r,start in [(length,radii[1],-pi/2),(0,radii[0],pi/2)]:
-            for i in range(33):
-                angle=start+pi*i/32
-                pts.append((cx+(r-inset)*cos(angle),(r-inset)*sin(angle),z))
-        return pts
-    return surface(name,[ring(*r) for r in rings],mat,pos,parent)
-
-
 def line(name, points, radius, mat, parent=None):
     curve=bpy.data.curves.new(name,'CURVE')
     curve.dimensions='3D'
@@ -168,71 +156,86 @@ def pedestal(p):
     radial("Rotary interface",[(.048,.449),(.048,.457)],dark)
 
 
-def arms(parts,p):
-    sh,el,slide,tool,stage=[parts[n] for n in ('shoulder','elbow','slide','tool','lift_stage')]
-    paint, dark, al, graphite=p['paint'],p['dark'],p['al'],p['graphite']
-    shell("Shoulder lower casting",sh,.32,(.060,.043),
-          [(.008,-.045),(.004,-.044),(0,-.039),(0,-.023),(.002,-.020)],graphite)
-    shell("Shoulder cover seam",sh,.32,(.060,.043),[(.002,-.021),(.002,-.018)],dark)
-    shell("Shoulder pressure casting",sh,.32,(.060,.043),
-          [(.001,-.018),(0,-.016),(.0005,-.009),(.004,.005),(.011,.016),
-           (.015,.018)],paint)
-    # Integral narrow inspection hatch with a continuous recessed joint.
-    shell("Shoulder hatch gasket",sh,.169,(.028,.020),[(0,.0177),(0,.0194)],
-          dark,(.052,0,0))
-    shell("Shoulder inspection hatch",sh,.169,(.027,.019),
-          [(0,.0192),(.0007,.0208),(.002,.0212)],p['inset'],(.052,0,0))
-    bolts(sh,[(.050,y,.0212) for y in (-.019,.019)]+[(.213,y,.0212) for y in (-.012,.012)],
-          .0023,al,dark)
-    radial("Elbow radial seal",[(.041,.017),(.043,.020),(.043,.025),(.040,.027)],dark,el)
-    radial("Elbow polished race",[(.040,.025),(.040,.030)],al,el)
-    shell("Forearm load frame",el,.28,(.047,.034),
-          [(.004,.029),(0,.032),(0,.044),(.001,.047)],graphite)
-    shell("Forearm enclosure",el,.28,(.047,.034),
-          [(0,.047),(0,.054),(.003,.065),(.010,.074),(.015,.076)],paint)
-    shell("Forearm service seam",el,.145,(.019,.014),[(0,.0758),(0,.0768)],
-          dark,(.068,0,0))
-    shell("Forearm service hatch",el,.145,(.018,.013),
-          [(0,.0768),(.001,.078)],p['inset'],(.068,0,0))
-    radial("Elbow access lid",[(.032,.075),(.034,.077),(.033,.079),(.031,.080)],
-           graphite,el)
-    bolts(el,[(.025*cos(i*tau/6),.025*sin(i*tau/6),.080) for i in range(6)],.002,al,dark)
-    base=(.28,0,0)
-    radial("Spline guide housing",[(.024,-.017),(.028,-.012),(.028,.075),(.029,.078),
-           (.029,.086),(.025,.091),(.022,.200),(.025,.205),(.025,.215),(.022,.219)],
-           graphite,el,base)
-    for z in (-.019,.089,.204,.218):
-        radial("Guide retaining collar",[(.023,z),(.024,z+.001),(.024,z+.004),
-                (.023,z+.005)],al,el,base)
-    radial("Guide wiper",[(.022,.222),(.020,.225),(.015,.2255)],dark,el,base)
-    for z in (.106,.120,.134,.148,.162,.176,.190):
-        radial("Guide machined ridge",[(.023,z),(.024,z+.001),(.024,z+.003),
-                                     (.023,z+.004)],graphite,el,base)
-    radial("Telescoping lift sleeve",[(.015,-.010),(.015,.216)],al,stage)
-    radial("Lift sleeve dust seal",[(.016,-.011),(.016,-.006),(.015,-.004)],dark,stage)
-    radial("Ground hollow spindle",[(.009,-.010),(.009,.208)],p['steel'],slide)
-    line("Spindle spline",[(.0088,0,.015),(.0088,0,.205)],.0005,graphite,slide)
-    radial("Wrist spindle collet",[(.011,.001),(.014,.003),(.014,.008),
-                                  (.012,.010),(.011,.016)],al,tool)
-    radial("Vacuum cartridge",[(.013,-.018),(.018,-.016),(.018,-.014),(.020,-.012),
-                           (.020,-.001),(.017,.002),(.013,.002)],graphite,tool,sides=12)
-    radial("Cup retaining nut",[(.010,-.022),(.013,-.021),(.013,-.017),
-                               (.011,-.015)],al,tool,sides=6)
-    # Hollow elastomer bellows; the lip ends on the recorded tool contact plane.
-    cup=[(.009,-.019),(.010,-.020),(.010,-.023),(.013,-.024),
-         (.0134,-.0252),(.010,-.0270),(.0098,-.0277),(.0154,-.0302),
-         (.0157,-.0316),(.0111,-.0332),(.011,-.034),(.0176,-.0382),
-         (.0178,-.0394),(.0174,-.040),(.0155,-.040),(.0094,-.035),
-         (.0087,-.032),(.008,-.027),(.006,-.024),(.006,-.019)]
-    radial("Vacuum bellows and sealing lip",list(reversed(cup)),p['rubber'],tool,close=True)
-    for x,r,length,mat in [(.017,.005,.009,al),(.026,.0046,.0035,dark),
-                            (.029,.005,.0025,p['inset'])]:
-        fitting=radial("Push-in vacuum fitting",[(r,0),(r,length)],mat,tool,(x,0,-.007))
+def casting(name, parent, stations, mat):
+    """Loft rounded rectangular Y/Z profiles along the link's local X axis."""
+    loops = []
+    for x, width, bottom, top in stations:
+        height = top - bottom
+        radius = min(width, height) * .30
+        section = outline(width, height, radius, 0)
+        loops.append([(x, y, z + (bottom + top) / 2) for y, z, _ in section])
+    return surface(name, loops, mat, (0, 0, 0), parent)
+
+
+def arms(parts, p):
+    shoulder, elbow = parts['shoulder'], parts['elbow']
+    slide, stage, tool = parts['slide'], parts['lift_stage'], parts['tool']
+    coat, alloy, dark = p['paint'], p['al'], p['dark']
+    blue = material("Deep cobalt powder coat", (.022, .075, .37), .32, .33)
+    trim = material("Anodized slate", (.078, .11, .15), .73, .31)
+
+    # Cast flanks rise at the motor, waist in the middle and flare at the joint.
+    casting("Shoulder monocoque", shoulder, [
+        (-.055,.064,-.043,.014),(-.047,.107,-.047,.023),
+        (-.016,.125,-.048,.035),(.044,.121,-.045,.039),
+        (.093,.087,-.031,.028),(.197,.066,-.019,.013),
+        (.268,.077,-.020,.012),(.307,.088,-.022,.016),
+        (.340,.068,-.020,.012),(.355,.042,-.013,.007)], coat)
+    radial("Shoulder spindle plate",[(.047,.034),(.047,.038),(.040,.041)],trim,shoulder)
+    bolts(shoulder,[(x,y,.039) for x,y in ((-.028,0),(.028,0),(0,.028),(0,-.028))],
+          .003,alloy,dark)
+    for side in (-1,1):
+        line("Shoulder side joint",[(.038,side*.060,-.015),(.095,side*.043,-.011),
+             (.194,side*.033,-.006),(.254,side*.037,-.005)],.0016,trim,shoulder)
+
+    radial("Elbow servo bearing",[(.042,.004),(.047,.010),(.047,.022),
+           (.044,.026),(.043,.043)],trim,elbow)
+    casting("Forearm drive housing", elbow, [
+        (-.042,.062,.027,.074),(-.032,.094,.024,.085),
+        (.005,.103,.024,.094),(.045,.099,.027,.091),
+        (.085,.078,.038,.074),(.157,.059,.042,.063),
+        (.216,.060,.036,.064),(.253,.078,.025,.072),
+        (.285,.083,.022,.074),(.314,.058,.028,.069)], blue)
+    radial("Elbow encoder recess",[(.036,.090),(.035,.094),(.032,.095)],dark,elbow)
+    radial("Encoder cover",[(.031,.094),(.031,.096),(.028,.098)],alloy,elbow)
+    # Bundled pneumatic line protected by the upper link; moves in its own link frame.
+    line("Vacuum line",[(.026,0,.094),(.058,-.019,.106),(.094,-.024,.099),
+         (.143,-.020,.083),(.195,-.020,.082),(.247,-.018,.100),
+         (.262,-.015,.108)],.0044,dark,elbow)
+    for x in (.116,.203):
+        panel("Hose keeper",(x,-.019,.082),(.008,.014,.013),.003,trim,elbow)
+
+    # Compact linear-axis cartridge with a rectangular motor fairing and visible guides.
+    panel("Quill drive",(.279,0,.117),(.063,.070,.137),.017,trim,elbow,bevel=.004)
+    panel("Quill cowl",(.277,0,.178),(.064,.071,.036),.017,blue,elbow,bevel=.006)
+    for side in (-1,1):
+        plate=panel("Cartridge side cover",(.278,side*.035,.127),
+                    (.046,.081,.0025),.007,alloy,elbow)
+        plate.rotation_euler.x=pi/2
+    radial("Guide bush",[(.021,.012),(.024,.014),(.024,.021),(.019,.026)],trim,elbow,(.28,0,0))
+    radial("Telescoping sleeve",[(.014,-.009),(.014,.212)],alloy,stage)
+    radial("Wiper seal",[(.015,-.012),(.016,-.009),(.016,-.005)],dark,stage)
+    radial("Ground spindle",[(.0085,-.003),(.0085,.208)],p['steel'],slide)
+
+    # Offset vacuum manifold, spring-loaded nose and shallow seal on the logged contact plane.
+    panel("Coupler flange",(0,0,.022),(.055,.043,.012),.009,trim,tool,bevel=.002)
+    panel("Vacuum tool body",(0,0,.005),(.051,.040,.027),.008,alloy,tool,bevel=.003)
+    panel("Valve cover",(0,-.020,.005),(.034,.003,.017),.0013,blue,tool)
+    bolts(tool,[(x,y,.028) for x in (-.019,.019) for y in (-.013,.013)],.0026,alloy,dark)
+    for x,r,h,mat in [(.021,.005,.008,trim),(.029,.0054,.004,alloy)]:
+        fitting=radial("Pneumatic union",[(r,0),(r,h)],mat,tool,(x,0,.006),sides=12)
         fitting.rotation_euler.y=pi/2
-    line("Vacuum return tube",[(.030,0,-.007),(.035,0,-.006),(.037,0,0),
-         (.036,0,.015),(.031,0,.022),(.019,0,.024),(.010,0,.024)],.0026,dark,tool)
-    radial("Spindle feed collar",[(.010,.019),(.011,.020),(.011,.027),
-                                 (.010,.028)],graphite,tool)
+    line("PU service loop",[(.032,0,.006),(.040,0,.011),(.041,0,.034),
+         (.035,0,.047),(.016,0,.043),(.009,0,.040)],.0028,dark,tool)
+    radial("Compensator piston",[(.0075,-.028),(.0075,-.007)],alloy,tool)
+    spring=[(.0098*cos(tau*i/16),.0098*sin(tau*i/16),-.024+.015*i/64) for i in range(65)]
+    line("Compliance spring",spring,.0013,p['steel'],tool)
+    radial("Cup backing ring",[(.009,-.028),(.015,-.027),(.015,-.024),
+           (.009,-.023)],trim,tool)
+    profile=[(.009,-.026),(.011,-.027),(.011,-.029),(.0095,-.0305),
+             (.010,-.032),(.021,-.037),(.022,-.0395),(.021,-.040),
+             (.018,-.040),(.008,-.034),(.006,-.029),(.006,-.026)]
+    radial("Low profile vacuum lip",list(reversed(profile)),p['rubber'],tool,close=True)
 
 
 def tote(parent,p):
@@ -308,13 +311,13 @@ def package(parent,kind,p):
 
 def build_cell():
     """Create the cell. Animate returned local frames directly from recorded q."""
-    paint=material("Warm ceramic powder coat",(.65,.64,.585),.18,.30)
-    p=dict(paint=paint,inset=material("Access panel enamel",(.49,.49,.45),.26,.32),
+    paint=material("Pearl grey powder coat",(.61,.675,.72),.28,.33)
+    p=dict(paint=paint,
            al=material("Machined aluminium",(.53,.58,.62),.86,.27),
            steel=material("Ground stainless steel",(.55,.62,.66),.94,.21),
            graphite=material("Graphite casting",(.064,.079,.085),.65,.29),
            dark=material("Interface seals",(.014,.019,.021),.08,.42),
-           rubber=material("Smoky amber elastomer",(.33,.128,.048),.04,.33),
+           rubber=material("Graphite polyurethane",(.033,.042,.050),.02,.45),
            deck=material("Satin work surface",(.27,.31,.32),.44,.36),
            tote=material("Deep petrol polypropylene",(.036,.117,.131),.06,.35),
            grip=material("Tote handle underside",(.017,.045,.049),.04,.45),
@@ -326,7 +329,7 @@ def build_cell():
            ink=material("Packaging ink",(.043,.044,.038),0,.52),
            paper=material("Uncoated cream print",(.89,.88,.79),0,.53))
     rubber=p['rubber'].node_tree.nodes.get("Principled BSDF")
-    rubber.inputs['Transmission Weight'].default_value=.18
+    rubber.inputs['Transmission Weight'].default_value=.02
     rubber.inputs['IOR'].default_value=1.42
     parts={}
     parts['shoulder']=frame('Shoulder pivot',(0,0,.50))
